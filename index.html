@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>DT Analyzer Pro v1 (Hindi)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+    }
+    #resultBox {
+      background: #222;
+      border: 1px solid #444;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🐉🐯 DT Analyzer Pro v1</h1>
+  <p>Last 10 Results (comma se alag): <br> <small>Jaise: D,T,T,D,Tie,D,D,T,T,D</small></p>
+  <input type="text" id="input" size="30" placeholder="Yahan daalo...">
+  <br>
+  <button onclick="analyze()">📊 Analyze karo</button>
+  <div id="resultBox">
+    <h2>🔍 Prediction:</h2>
+    <div id="prediction">--</div>
+    <h3>📈 Confidence: <span id="confidence">--</span></h3>
+    <h3>💰 Suggestion: <span id="suggestion">--</span></h3>
+  </div>
+  <script>
+    function analyze() {
+      const input = document.getElementById('input').value.trim().toUpperCase();
+      const results = input.split(',').map(r => r.trim());
+      const last = results[results.length - 1];
+      const secondLast = results[results.length - 2];
+
+      let prediction = '--';
+      let confidence = '--';
+      let suggestion = 'SKIP karo';
+
+      if (last === 'D' && secondLast === 'D') {
+        prediction = 'Dragon (D)';
+        confidence = '72%';
+        suggestion = 'Bet Lagao';
+      } else if (last === 'T' && secondLast === 'T') {
+        prediction = 'Tiger (T)';
+        confidence = '71%';
+        suggestion = 'Bet Lagao';
+      } else if (last === 'D' && secondLast === 'T') {
+        prediction = 'Tiger (T)';
+        confidence = '65%';
+      } else if (last === 'T' && secondLast === 'D') {
+        prediction = 'Dragon (D)';
+        confidence = '65%';
+      } else {
+        prediction = 'Koi clear pattern nahi';
+        confidence = '60% se kam';
+      }
+
+      if (parseInt(confidence) < 70) {
+        suggestion = 'SKIP karo';
+      }
+
+      document.getElementById('prediction').innerText = prediction;
+      document.getElementById('confidence').innerText = confidence;
+      document.getElementById('suggestion').innerText = suggestion;
+    }
+  </script>
+</body>
+  </html>
